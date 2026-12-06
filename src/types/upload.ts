@@ -1,3 +1,7 @@
+export interface UploadData {
+  upload: Upload
+}
+
 export interface Upload {
   id: number
   userId: string

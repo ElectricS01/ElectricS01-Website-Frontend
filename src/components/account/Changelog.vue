@@ -1218,4 +1218,25 @@
       chat
     </li>
   </ul>
+  <h2 class="settings-text">1.135 Chats List</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>Added the Chats List</li>
+    <li>The Chats List can be toggled on and off</li>
+    <li>Refactoring</li>
+    <li>Updated dependencies</li>
+  </ul>
+  <h2 class="settings-text">1.134 Admin Settings</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Added
+      <router-link to="/account/admin">Admin Settings</router-link>
+    </li>
+    <li>
+      Added Account ID in
+      <router-link to="/account/account">Account Settings</router-link>
+    </li>
+    <li>Updated dependencies</li>
+  </ul>
 </template>

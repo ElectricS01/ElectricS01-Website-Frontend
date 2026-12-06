@@ -119,6 +119,7 @@ const handleFileUpload = async (event: Event) => {
   const upload = await uploadFiles(target.files)
 
   isUploading.value = false
+  if (!upload) return
   uploads.value.push(upload)
 }
 

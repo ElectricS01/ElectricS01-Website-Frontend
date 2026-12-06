@@ -9,7 +9,7 @@
     <router-link to="/">ElectricS01</router-link>
   </div>
   <div class="settings-spacer" />
-  <div>Version: 1.256.0</div>
+  <div>Version: 1.256.1</div>
   <div class="settings-spacer" />
   <div>Build date: {{ dayjsLong(buildDate) }}</div>
   <div class="settings-spacer" />

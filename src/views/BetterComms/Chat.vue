@@ -444,7 +444,7 @@ const handleSocketMessage = async (event: MessageEvent) => {
     }
   } else if (socketMessage.changeUser) {
     if (showUser.value && socketMessage.changeUser.id === showUser.value.id) {
-      showUser.value = socketMessage.changeUser
+      showUser.value = { ...showUser.value, ...socketMessage.changeUser }
     }
     const userToUpdate = currentChat.value.users.findIndex(
       (user) => user.id === socketMessage.changeUser.id
