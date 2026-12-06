@@ -1,10 +1,12 @@
 <template>
   <div class="user-row">
     <div class="profile-picture">
-      <profile-picture style="margin: 4px" size="32" :avatar="user.avatar" />
-      <svg class="online-indicator" width="15" height="15">
-        <status-indicator size="5" :status="user.status" />
-      </svg>
+      <profile-picture size="32" :avatar="user.avatar" />
+      <status-indicator
+        :size="5"
+        :status="user.status"
+        :stroke="'var(--darkest)'"
+      />
     </div>
     <div class="user-row-text">
       <b
@@ -33,6 +35,8 @@ const isOnline = computed(() => props.user.status === "online")
 const statusText = computed(() =>
   props.user.gameName
     ? `Playing ${props.user.gameName}`
-    : props.user.statusMessage
+    : props.user.songTitle
+      ? `${props.user.songPaused ? "Paused" : "Listening to"} ${props.user.songTitle}`
+      : props.user.statusMessage
 )
 </script>

@@ -2,6 +2,19 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.256 Music Tracking Integration</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>Added support for music tracking integration with `/api/scrobble`</li>
+    <li>
+      The song you're listening too is now displayed in the users list and on
+      your profile
+    </li>
+    <li>Character and word count are now shown in the String Processor</li>
+    <li>Visual improvements</li>
+    <li>Refactoring</li>
+    <li>Update to work with backend 1.127.0</li>
+  </ul>
   <h2 class="settings-text">1.255 Enhanced Image Uploads Page</h2>
   <div class="settings-spacer" />
   <ul>
@@ -1190,5 +1203,19 @@
   <ul>
     <li>The chat UI is now responsive and works on mobile devices</li>
     <li>Refactoring</li>
+  </ul>
+  <h2 class="settings-text">1.137 Loading Improvements</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>"Welcome to" text is now hidden whilst loading</li>
+  </ul>
+  <h2 class="settings-text">1.136 Chat Title</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>The title of the chat is now shown at the top of the chat</li>
+    <li>
+      The verification requirement for the chat is also shown at the top of the
+      chat
+    </li>
   </ul>
 </template>

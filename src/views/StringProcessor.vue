@@ -13,6 +13,8 @@
       placeholder="Enter one value per row"
     />
     <div class="row-summary">
+      <span>Characters: {{ text.length }}</span>
+      <span>Words: {{ text.split(/\s+/).length }}</span>
       <span>Total rows: {{ rows.length }}</span>
       <span>Unique rows: {{ uniqueRowCount }}</span>
       <span>Duplicate rows: {{ duplicateRowCount }}</span>

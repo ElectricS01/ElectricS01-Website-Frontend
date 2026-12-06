@@ -26,9 +26,7 @@
         <div class="profile-grid">
           <div class="profile-picture-large">
             <profile-picture size="80" :avatar="store.userData.avatar" />
-            <svg class="online-indicator" width="20" height="20">
-              <status-indicator size="8" :status="store.userData.status" />
-            </svg>
+            <status-indicator :size="10" :status="store.userData.status" />
           </div>
           <div
             style="

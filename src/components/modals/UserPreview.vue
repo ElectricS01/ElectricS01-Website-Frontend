@@ -14,9 +14,7 @@
         <div class="profile-grid">
           <div class="profile-picture-large">
             <profile-picture size="80" :avatar="showUser.avatar" />
-            <svg class="online-indicator" width="20" height="20">
-              <status-indicator size="8" :status="showUser.status" />
-            </svg>
+            <status-indicator :size="10" :status="showUser.status" />
           </div>
           <div class="profile-user">
             <h4 style="word-wrap: break-word">
@@ -24,11 +22,7 @@
             </h4>
             <div v-if="editing !== 'status'">
               <p class="message-text-large" style="word-wrap: break-word">
-                {{
-                  showUser.gameName
-                    ? "Playing " + showUser.gameName
-                    : showUser.statusMessage
-                }}
+                {{ showUser.statusMessage }}
                 <icons
                   v-if="showUser.id === store.userData.id"
                   style="cursor: pointer"
@@ -152,6 +146,31 @@
                 </p>
                 <p class="message-text-medium-gray">
                   {{ dayjsOngoing }}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div v-if="showUser.songTitle">
+            <div class="profile-spacer">
+              <p>{{ showUser.songPaused ? "Paused" : "Playing" }}</p>
+              <div />
+            </div>
+            <div style="display: flex">
+              <div style="padding-right: 8px">
+                <img
+                  width="32"
+                  height="32"
+                  :src="`data:${showUser.artworkMimeType || 'image/jpeg'};base64,${showUser.artworkBase64}`"
+                  :alt="`${showUser.songArtist} — ${showUser.songTitle} album art`"
+                />
+              </div>
+              <div>
+                <p class="message-text-large">
+                  {{ showUser.songArtist }} -
+                  {{ showUser.songTitle }}
+                </p>
+                <p class="message-text-medium-gray">
+                  {{ showUser.songAlbum }}
                 </p>
               </div>
             </div>

@@ -64,6 +64,8 @@ interface CoreUser extends BasicUser {
   description: string
   banner: string
   gameName: string
+  songTitle: string
+  songPaused: boolean
   friend?: UserFriend
 }
 
@@ -74,6 +76,10 @@ export interface User extends CoreUser {
 
 export interface ProfileUser extends CoreUser {
   gameStatus: string
+  songArtist: string
+  songAlbum: string
+  artworkBase64: string
+  artworkMimeType: string
   playingSince: string
   createdAt?: string
   tetris: GameScore[]

@@ -3,12 +3,13 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   color: #fff;
   /*background-image: linear-gradient(rgb(255, 204, 0),rgb(255, 102, 0));*/ /*debug*/
-  background-color: #181a1b;
+  background-color: var(--darkest);
   --lightest: #808080;
   --light: #3d4244;
   --grey: #282a2b;
   --grey-hover: #313435;
   --grey-transparent: #282a2b80;
+  --darkest: #181a1b;
   --dark: #212425;
   --dark-hover: #313435;
   --hover-transparent: #31343580;
@@ -337,9 +338,9 @@ button {
 
 .profile-picture {
   position: relative;
-  margin-right: 8px;
-  height: 40px;
-  width: 40px;
+  margin: 4px 8px 4px 4px;
+  height: 32px;
+  width: 32px;
 }
 
 .channel-menu {

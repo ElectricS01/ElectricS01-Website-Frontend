@@ -160,7 +160,7 @@ onUnmounted(() => {
 
 <style>
 .upload {
-  background-color: #282a2b;
+  background-color: var(--grey);
   height: 346px;
   width: 320px;
   padding: 8px;

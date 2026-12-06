@@ -65,7 +65,7 @@ const emit = defineEmits<{
 
 .modal-content {
   position: relative;
-  background-color: #282a2b;
+  background-color: var(--grey);
   width: min(500px, calc(100% - 20px));
   overflow-y: auto;
   border-radius: 16px;

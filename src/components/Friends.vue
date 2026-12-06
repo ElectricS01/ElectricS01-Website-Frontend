@@ -6,7 +6,7 @@
       :key="friend.id"
       style="
         display: flex;
-        background-color: #282a2b;
+        background-color: var(--grey);
         margin: 8px 16px;
         align-items: center;
         justify-content: space-between;
