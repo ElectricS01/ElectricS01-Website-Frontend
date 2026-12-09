@@ -131,6 +131,14 @@ const routes = [
     }
   },
   {
+    component: () => import("./views/BetterComms/Listens.vue"),
+    name: "listens",
+    path: "/listens",
+    meta: {
+      title: "Listens"
+    }
+  },
+  {
     component: () => import("./views/BetterComms/Settings.vue"),
     name: "account",
     path: "/account/:id",

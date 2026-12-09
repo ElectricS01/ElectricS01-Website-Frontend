@@ -120,9 +120,12 @@
         v-if="store.userData.id === 1"
         class="right chat-icon"
         to="/uploads"
-        title="Settings"
+        title="Uploads"
       >
         <icons size="28" icon="image" />
+      </router-link>
+      <router-link class="right chat-icon" to="/listens" title="Listens">
+        <icons size="28" icon="music" />
       </router-link>
       <icons
         v-if="active('/chat')"
@@ -457,6 +460,7 @@ const navbarShown = computed(
     !route.path.startsWith("/chat") &&
     !route.path.startsWith("/user") &&
     !route.path.startsWith("/uploads") &&
+    !route.path.startsWith("/listens") &&
     !route.path.startsWith("/login") &&
     !route.path.startsWith("/register") &&
     !route.path.startsWith("/account") &&
@@ -469,6 +473,7 @@ const backgroundShown = computed(
     !route.path.startsWith("/chat") &&
     !route.path.startsWith("/user") &&
     !route.path.startsWith("/uploads") &&
+    !route.path.startsWith("/listens") &&
     !route.path.startsWith("/account")
 )
 

@@ -16,13 +16,15 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from "vue"
 
-const equation = ref("")
-let resultant = null
+type Token = string | number
 
-const calculate = (operator, operand1, operand2) => {
+const equation = ref("")
+const resultant = ref<string | number | null>(null)
+
+const calculate = (operator: string, operand1: number, operand2: number) => {
   switch (operator) {
     case "+":
       return operand1 + operand2
@@ -38,7 +40,7 @@ const calculate = (operator, operand1, operand2) => {
       throw new Error("Invalid operator")
   }
 }
-const factorial = (n) => {
+const factorial = (n: number) => {
   if (n === 0 || n === 1) {
     return 1
   }
@@ -48,47 +50,53 @@ const factorial = (n) => {
   }
   return result
 }
-/* eslint sort-keys-fix/sort-keys-fix: "off" */
-const evaluateExpression = (tokens) => {
-  const precedence = {
-    "+": 1,
-    "-": 1,
-    "*": 2,
-    "/": 2,
-    "^": 3,
-    "!": 4
+const evaluateExpression = (tokens: Token[]) => {
+  const precedence = new Map<string, number>([
+    ["+", 1],
+    ["-", 1],
+    ["*", 2],
+    ["/", 2],
+    ["^", 3],
+    ["!", 4]
+  ])
+
+  const values: number[] = []
+  const operators: string[] = []
+
+  const applyOperator = () => {
+    const operator = operators.pop()
+    const operand2 = values.pop()
+    const operand1 = values.pop()
+    if (operator === undefined || operand1 === undefined || operand2 === undefined) {
+      throw new Error("Invalid expression")
+    }
+    values.push(calculate(operator, operand1, operand2))
   }
 
-  const values = []
-  const operators = []
+  for (const token of tokens) {
+    if (!Number.isNaN(Number(token))) {
+      values.push(parseFloat(String(token)))
+      continue
+    }
+    if (typeof token !== "string") {
+      throw new Error(`Invalid token: ${token}`)
+    }
 
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i]
-
-    if (!isNaN(token)) {
-      values.push(parseFloat(token))
-    } else if (token in precedence) {
-      while (
-        operators.length > 0 &&
-        operators[operators.length - 1] in precedence &&
-        precedence[operators[operators.length - 1]] >= precedence[token]
-      ) {
-        const operator = operators.pop()
-        const operand2 = values.pop()
-        const operand1 = values.pop()
-        const result = calculate(operator, operand1, operand2)
-        values.push(result)
+    const tokenPrecedence = precedence.get(token)
+    if (tokenPrecedence !== undefined) {
+      while (operators.length > 0) {
+        const topPrecedence = precedence.get(operators[operators.length - 1])
+        if (topPrecedence === undefined || topPrecedence < tokenPrecedence) {
+          break
+        }
+        applyOperator()
       }
       operators.push(token)
     } else if (token === "(") {
       operators.push(token)
     } else if (token === ")") {
       while (operators.length > 0 && operators[operators.length - 1] !== "(") {
-        const operator = operators.pop()
-        const operand2 = values.pop()
-        const operand1 = values.pop()
-        const result = calculate(operator, operand1, operand2)
-        values.push(result)
+        applyOperator()
       }
       if (operators.length === 0 || operators[operators.length - 1] !== "(") {
         throw new Error("Mismatched parentheses")
@@ -99,14 +107,10 @@ const evaluateExpression = (tokens) => {
     }
   }
   while (operators.length > 0) {
-    const operator = operators.pop()
-    const operand2 = values.pop()
-    const operand1 = values.pop()
-    const result = calculate(operator, operand1, operand2)
-    values.push(result)
+    applyOperator()
   }
 
-  if (values.length !== 1 || operators.length !== 0) {
+  if (values.length !== 1) {
     throw new Error("Invalid expression")
   }
 
@@ -118,10 +122,10 @@ const calculateResult = () => {
     const tokens = equation.value.match(regex)
 
     if (tokens === null) {
-      resultant = "0"
+      resultant.value = "0"
       return
     }
-    const result = []
+    const result: Token[] = []
     for (let i = 0; i < tokens.length; i++) {
       if (tokens[i] === "-" && i > 0 && tokens[i - 1] === "^") {
         const merged = tokens[i] + tokens[i + 1]
@@ -129,7 +133,7 @@ const calculateResult = () => {
         result.push("^", merged)
         i++
       } else if (tokens[i] === "(" && i > 0) {
-        if (!isNaN(tokens[i - 1]) || tokens[i - 1] === ")") {
+        if (!Number.isNaN(Number(tokens[i - 1])) || tokens[i - 1] === ")") {
           if (result[result.length - 1] !== "*") {
             result.push("*", tokens[i])
           } else {
@@ -139,7 +143,7 @@ const calculateResult = () => {
           result.push(tokens[i])
         }
       } else if (tokens[i] === ")" && i < tokens.length - 1) {
-        if (!isNaN(tokens[i + 1]) || tokens[i + 1] === "(") {
+        if (!Number.isNaN(Number(tokens[i + 1])) || tokens[i + 1] === "(") {
           if (result[result.length - 1] !== "*") {
             result.push(tokens[i], "*")
           } else {
@@ -150,9 +154,9 @@ const calculateResult = () => {
         }
       } else if (tokens[i] === "!") {
         const prevToken = result[result.length - 1]
-        if (!isNaN(prevToken)) {
+        if (!Number.isNaN(Number(prevToken))) {
           result.pop()
-          const num = parseFloat(prevToken)
+          const num = parseFloat(String(prevToken))
           result.push(factorial(num))
         } else {
           result.push(tokens[i])
@@ -161,12 +165,11 @@ const calculateResult = () => {
         result.push(tokens[i])
       }
     }
-    resultant = evaluateExpression(result)
+    resultant.value = evaluateExpression(result)
   } catch (e) {
-    resultant = e.message
+    if (!(e instanceof Error)) throw e
+    resultant.value = e.message
   }
 }
-watch(equation, () => {
-  calculateResult()
-})
+watch(equation, calculateResult)
 </script>

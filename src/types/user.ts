@@ -66,6 +66,9 @@ interface CoreUser extends BasicUser {
   gameName: string
   songTitle: string
   songPaused: boolean
+  songDurationSeconds?: number | null
+  songPositionSeconds?: number | null
+  songPositionUpdatedAt?: string | null
   friend?: UserFriend
 }
 

@@ -158,13 +158,20 @@
             <div style="display: flex">
               <div style="padding-right: 8px">
                 <img
+                  v-if="showUser.artworkBase64"
                   width="32"
                   height="32"
                   :src="`data:${showUser.artworkMimeType || 'image/jpeg'};base64,${showUser.artworkBase64}`"
                   :alt="`${showUser.songArtist} — ${showUser.songTitle} album art`"
                 />
+                <icons
+                  v-else
+                  size="32"
+                  icon="music"
+                  style="background-color: var(--light)"
+                />
               </div>
-              <div>
+              <div style="flex-grow: 1">
                 <p class="message-text-large">
                   {{ showUser.songArtist }} -
                   {{ showUser.songTitle }}
@@ -172,6 +179,24 @@
                 <p class="message-text-medium-gray">
                   {{ showUser.songAlbum }}
                 </p>
+                <template
+                  v-if="
+                    showUser.songDurationSeconds != null &&
+                    showUser.songDurationSeconds > 0
+                  "
+                >
+                  <progress
+                    :value="currentTrackPosition"
+                    :max="showUser.songDurationSeconds"
+                    aria-label="Track playback progress"
+                    style="display: block; width: 100%; height: 6px"
+                    inert
+                  />
+                  <p class="message-text-medium-gray">
+                    {{ formatTrackTime(currentTrackPosition) }} /
+                    {{ formatTrackTime(showUser.songDurationSeconds) }}
+                  </p>
+                </template>
               </div>
             </div>
           </div>
@@ -226,7 +251,7 @@ import { useDataStore } from "@/store"
 import axios from "axios"
 import duration from "dayjs/plugin/duration"
 import dayjs from "dayjs"
-import { ref, onMounted, onUnmounted } from "vue"
+import { computed, ref, onMounted, onUnmounted } from "vue"
 import { sendDm } from "@/helpers/chatUsers"
 import { dayjsDate } from "@/helpers/dates"
 import { ProfileUser } from "@/types/user"
@@ -257,8 +282,35 @@ const dayjsOngoing = ref(
     .duration(dayjs().diff(props.showUser?.playingSince || dayjs()))
     .format("HH:mm:ss")
 )
+const clock = ref(dayjs())
+const currentTrackPosition = computed(() => {
+  const song = props.showUser
+  const position = Math.max(0, song?.songPositionSeconds ?? 0)
+  if (!song || song.songPaused || !song.songPositionUpdatedAt) return position
+
+  const elapsed = Math.max(
+    0,
+    clock.value.diff(dayjs(song.songPositionUpdatedAt), "second")
+  )
+  return Math.min(
+    song.songDurationSeconds ?? Number.POSITIVE_INFINITY,
+    position + elapsed
+  )
+})
+
+const formatTrackTime = (seconds: number) => {
+  const totalSeconds = Math.floor(Math.max(0, seconds))
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const remainingSeconds = totalSeconds % 60
+  if (hours > 0) {
+    return `${hours}:${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`
+  }
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`
+}
 
 const updateCounter = () => {
+  clock.value = dayjs()
   dayjsOngoing.value = dayjs
     .duration(dayjs().diff(props.showUser?.playingSince || dayjs()))
     .format("HH:mm:ss")

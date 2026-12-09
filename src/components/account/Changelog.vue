@@ -2,6 +2,20 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.257 Music Tracking Update</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Added duration and playback position to the music tracking integration
+    </li>
+    <li>
+      A list of your listens is now available on the
+      <router-link to="/listens">Listens Page</router-link>
+    </li>
+    <li>Refactoring</li>
+    <li>Switched more components to use Typescript</li>
+    <li>Update to work with backend 1.128.0</li>
+  </ul>
   <h2 class="settings-text">1.256 Music Tracking Integration</h2>
   <div class="settings-spacer" />
   <ul>
