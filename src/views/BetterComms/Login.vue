@@ -98,6 +98,20 @@ const handleLoginSuccess = async (
   router.push(typeof redirect === "string" ? redirect : "/chat")
 }
 
+const tryDecryptPrivateKey = async (
+  encryptedPrivateKey: string,
+  password: string,
+  userId: number
+) => {
+  try {
+    const privateKey = await decryptPrivateKey(encryptedPrivateKey, password)
+    await savePrivateKey(privateKey, userId)
+    return privateKey
+  } catch {
+    return undefined
+  }
+}
+
 const submit = () => {
   store.errorFalse()
   axios
@@ -110,11 +124,11 @@ const submit = () => {
     .then(async (res) => {
       let privateKey = await loadPrivateKey(res.data.id)
       if (!privateKey && res.data.savePrivateKey && res.data.privateKey) {
-        privateKey = await decryptPrivateKey(
+        privateKey = await tryDecryptPrivateKey(
           res.data.privateKey,
-          password.trim()
+          password.trim(),
+          res.data.id
         )
-        await savePrivateKey(privateKey, res.data.id)
       }
       await handleLoginSuccess(res.data, privateKey)
     })

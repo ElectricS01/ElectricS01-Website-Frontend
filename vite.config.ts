@@ -10,6 +10,13 @@ export default defineConfig({
   plugins: [
     vue(),
     VitePWA({
+      devOptions: {
+        enabled: true,
+        type: "module"
+      },
+      strategies: "injectManifest",
+      srcDir: "src",
+      filename: "sw.ts",
       registerType: "autoUpdate",
       workbox: {
         navigateFallbackDenylist: [/^\/api\//]
