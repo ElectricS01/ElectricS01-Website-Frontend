@@ -1099,7 +1099,8 @@ const requiresEncryption = computed(
     ((store.userData.encryption === "always" &&
       otherUser.value.encryption === "never") ||
       (store.userData.encryption === "never" &&
-        otherUser.value.encryption === "always"))
+        otherUser.value.encryption === "always") ||
+      (sendEncrypted.value && !store.userData.privateKey))
 )
 const inputDisabled = computed(
   () =>
@@ -1118,6 +1119,7 @@ const encryptionRequirement = computed(() => {
     case "on":
       return "This user prefers encrypted direct messages"
     case "always":
+      if (!store.userData.privateKey) return "Your private key is invalid"
       return "This user requires encrypted direct messages"
     default:
       return ""

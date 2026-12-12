@@ -2,6 +2,22 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.258 Push Notifications</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>Added Push Notification support</li>
+    <li>
+      Push Notifications can be enabled, disabled, and configured in
+      <router-link to="/account/notifications">
+        Notifications Settings
+      </router-link>
+    </li>
+    <li>
+      Push Notifications are received when other users send you direct messages
+    </li>
+    <li>Push Notifications can be configured to be received in groups</li>
+    <li>Update to work with backend 1.129.0</li>
+  </ul>
   <h2 class="settings-text">1.257 Music Tracking Update</h2>
   <div class="settings-spacer" />
   <ul>

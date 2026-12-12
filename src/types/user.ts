@@ -13,6 +13,9 @@ export type ToggleableProperty =
   | "showCreated"
   | "saveSwitcher"
   | "savePrivateKey"
+  | "dmNotifications"
+  | "groupNotifications"
+  | "globalNotifications"
 
 export type UserProperty =
   ToggleableProperty | "avatar" | "banner" | "description" | "encryption"
@@ -122,6 +125,9 @@ export interface LoggedOutUser {
   privateKeySaved?: undefined
   publicKey?: undefined
   privateKey?: undefined
+  dmNotifications?: undefined
+  groupNotifications?: undefined
+  globalNotifications?: undefined
   otpVerified?: undefined
   createdAt?: undefined
   sessionId?: undefined
@@ -145,6 +151,9 @@ export interface UserData extends Omit<CoreUser, "id"> {
   friendRequests: boolean
   showCreated: boolean
   saveSwitcher: boolean
+  dmNotifications: boolean
+  groupNotifications: boolean
+  globalNotifications: boolean
   otpVerified: boolean
   createdAt: string
   sessionId: number

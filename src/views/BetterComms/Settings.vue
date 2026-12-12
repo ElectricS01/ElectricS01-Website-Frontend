@@ -25,6 +25,7 @@
           <div @click="changePage('account')">Account</div>
           <div @click="changePage('privacy')">Privacy</div>
           <div @click="changePage('security')">Security</div>
+          <div @click="changePage('notifications')">Notifications</div>
           <div @click="changePage('appearance')">Appearance</div>
           <div @click="changePage('profile')">Profile</div>
           <div v-if="store.userData.admin" @click="changePage('admin')">
@@ -38,6 +39,7 @@
           <account v-if="page === 'account'"></account>
           <privacy v-else-if="page === 'privacy'" />
           <security v-else-if="page === 'security'" />
+          <notifications v-else-if="page === 'notifications'" />
           <appearance v-else-if="page === 'appearance'" />
           <profile v-else-if="page === 'profile'" />
           <about v-else-if="page === 'about'" />
@@ -58,6 +60,7 @@ import Admin from "@/components/account/Admin.vue"
 import Account from "@/components/account/Account.vue"
 import Privacy from "@/components/account/Privacy.vue"
 import Security from "@/components/account/Security.vue"
+import Notifications from "@/components/account/Notifications.vue"
 import Profile from "@/components/account/Profile.vue"
 
 import { useDataStore } from "@/store"
@@ -73,6 +76,7 @@ const pages = [
   "account",
   "privacy",
   "security",
+  "notifications",
   "appearance",
   "profile",
   "about",
