@@ -230,7 +230,7 @@ router.beforeEach((to, from) => {
     document.title = to.meta?.title ?? "ElectricS01's Website"
 
     document.getElementById("favicon").href =
-      to.meta?.icon ?? "/icons/favicon.ico"
+      to.meta?.icon ?? "/icons/favicon.png"
   }
 })
 

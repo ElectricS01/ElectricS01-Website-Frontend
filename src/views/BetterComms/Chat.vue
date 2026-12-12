@@ -1159,7 +1159,7 @@ const updateFavicon = (notificationCount: number) => {
   if (!favicon) return
 
   if (notificationCount < 1) {
-    favicon.href = "/icons/favicon.ico"
+    favicon.href = "/icons/favicon.png"
     return
   }
 
