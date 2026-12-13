@@ -27,6 +27,13 @@ export enum Encryption {
   always = "always"
 }
 
+export enum UserStatus {
+  online = "online",
+  idle = "idle",
+  dnd = "dnd",
+  offline = "offline"
+}
+
 export type SwitcherPage = string | [string, string]
 
 export interface SwitcherHistoryItem {
@@ -36,13 +43,13 @@ export interface SwitcherHistoryItem {
 
 export interface Friend {
   id: number
-  status: string
+  status: UserStatus
   createdAt: string
   user2: BasicUser
 }
 
 interface UserFriend {
-  status: string
+  status: UserStatus
 }
 interface GameScore {
   gameId: number
@@ -60,7 +67,7 @@ export interface BasicUser extends ChatUser {
 }
 
 interface CoreUser extends BasicUser {
-  status: string
+  status: UserStatus
   statusMessage: string
   friendRequests: boolean
   directMessages: Dms

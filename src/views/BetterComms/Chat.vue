@@ -335,7 +335,7 @@ import {
 } from "@/helpers/encryption"
 import sodium from "libsodium-wrappers-sumo"
 import { Chat, ChatData, ChatListItem } from "@/types/chat"
-import { ProfileUser } from "@/types/user"
+import { ProfileUser, UserStatus } from "@/types/user"
 import { Message } from "@/types/message"
 
 const regex = /https:\/\/electrics01\.com\/api\/i\/[^\s<>"']+/g
@@ -1236,6 +1236,10 @@ async function getChat(id?: number) {
   store.showFriends = false
   try {
     const res = await axios.get<Chat>(`/api/chat/${id}`)
+
+    const self = res.data.users.find((u) => u.id === store.userData.id)
+    if (self) self.status = UserStatus.online
+
     currentChat.value = res.data
     await Promise.all([
       ...currentChat.value.messages.map((message) => decrypt(message)),

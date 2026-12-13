@@ -174,8 +174,8 @@ export const useDataStore = defineStore("store", () => {
   const handleUser = (data) => {
     if (typeof data === "object") userData.value = data
     if (!userData.value.saveSwitcher) {
-      userData.value.switcherHistory =
-        JSON.parse(localStorage.getItem("switcherHistory")) || []
+      const history = localStorage.getItem("switcherHistory")
+      userData.value.switcherHistory = history ? JSON.parse(history) : []
     }
     sortSwitcher()
     if (userData.value.chatsList) {
@@ -212,6 +212,7 @@ export const useDataStore = defineStore("store", () => {
         if (
           userData.value.chatsList &&
           route.path.startsWith("/chat") &&
+          typeof route.params.chatId === "string" &&
           !userData.value.chatsList.find(
             (chat) => chat?.id === parseInt(route.params.chatId)
           )
@@ -232,9 +233,9 @@ export const useDataStore = defineStore("store", () => {
       })
   }
   const chatSort = () => {
-    userData.value.chatsList.sort((a, b) => {
+    userData.value.chatsList?.sort((a, b) => {
       if (a?.latest && b?.latest) {
-        return new Date(b.latest) - new Date(a.latest)
+        return Date.parse(b.latest) - Date.parse(a.latest)
       } else if (a?.latest) {
         return -1
       } else if (b?.latest) {
