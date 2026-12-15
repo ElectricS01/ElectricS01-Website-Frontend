@@ -1,5 +1,12 @@
 <template>
-  <div style="flex-grow: 1; display: flex; flex-direction: column">
+  <div
+    style="
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      width: calc(100% - 700px);
+    "
+  >
     <h1 style="margin: 16px">Friends</h1>
     <div
       v-for="friend in friends"
@@ -22,7 +29,7 @@
           :small="true"
           style="margin: 8px"
         />
-        <div style="padding: 8px">
+        <div style="padding: 8px" class="wrap">
           {{ friend.user2.username }}
         </div>
       </div>

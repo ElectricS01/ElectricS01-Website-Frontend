@@ -1,33 +1,66 @@
 <template>
   <div class="container">
     <h1>Listens</h1>
+    <div class="stats">
+      <p>Total: {{ listens.length }}</p>
+      <p>Today: {{ listensToday.length }}</p>
+    </div>
     <p v-if="listens.length === 0">No listens yet</p>
-    <div class="grid-home">
+    <div>
       <div v-for="listen in listens" :key="listen.id" class="listen">
-        <div style="padding: 4px" class="ellipse" :title="listen.title">
-          Title: {{ listen.title }}
+        <div class="listen-content">
+          <img
+            v-if="listen.song?.artworkBase64"
+            width="48"
+            height="48"
+            :src="`data:${listen.song.artworkMimeType || 'image/jpeg'};base64,${listen.song.artworkBase64}`"
+            :alt="`${listen.artist} — ${listen.title} album art`"
+          />
+          <icons
+            v-else
+            size="48"
+            icon="music"
+            style="background-color: var(--light)"
+          />
+          <div>
+            <div class="ellipse" :title="listen.title">
+              {{ listen.artist }} - {{ listen.title }}
+            </div>
+            <p class="message-text-medium-gray">
+              {{ listen.album }}
+            </p>
+          </div>
         </div>
-        <div style="padding: 4px">Artist: {{ listen.artist }}</div>
-        <div style="padding: 4px">Album: {{ listen.album }}</div>
-        <div style="padding: 4px">
-          Created: {{ dayjsLong(listen.createdAt) }}
+        <div>
+          <div>Created: {{ dayjsLong(listen.createdAt) }}</div>
+          <div>{{ dayjsSince(listen.createdAt) }}</div>
         </div>
-        <div style="padding: 4px">{{ dayjsSince(listen.createdAt) }}</div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue"
+import { computed, ref } from "vue"
 import { useDataStore } from "@/store"
 import axios from "axios"
 import { dayjsLong, dayjsSince } from "@/helpers/dates"
+import isToday from "dayjs/plugin/isToday"
+import dayjs from "dayjs"
 import { Listen } from "@/types/listen"
+import Icons from "@/components/core/Icons.vue"
 
 const store = useDataStore()
 
 const listens = ref<Listen[]>([])
+
+dayjs.extend(isToday)
+
+const listensToday = computed(() => {
+  return listens.value.filter((listen) => {
+    return dayjs(listen.createdAt).isToday()
+  })
+})
 
 axios
   .get<Listen[]>("/api/listens")
@@ -40,13 +73,27 @@ axios
 </script>
 
 <style>
+.stats {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 20px;
+}
+
+.listen-content {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 .listen {
   background-color: var(--grey);
-  height: 151px;
-  width: 320px;
+  height: 48px;
   padding: 8px;
-  border-radius: 15px;
   margin: 16px;
   text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 </style>

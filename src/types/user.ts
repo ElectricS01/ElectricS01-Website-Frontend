@@ -34,6 +34,12 @@ export enum UserStatus {
   offline = "offline"
 }
 
+export enum FriendStatus {
+  pending = "pending",
+  accepted = "accepted",
+  incoming = "incoming"
+}
+
 export type SwitcherPage = string | [string, string]
 
 export interface SwitcherHistoryItem {
@@ -43,13 +49,13 @@ export interface SwitcherHistoryItem {
 
 export interface Friend {
   id: number
-  status: UserStatus
+  status: FriendStatus
   createdAt: string
   user2: BasicUser
 }
 
 interface UserFriend {
-  status: UserStatus
+  status: FriendStatus
 }
 interface GameScore {
   gameId: number
@@ -110,6 +116,7 @@ export interface LoginData extends CoreUser {
   publicKey: string
   privateKey: string
   token: string
+  switcherHistory: SwitcherHistoryItem[]
 }
 
 export interface LoggedOutUser {

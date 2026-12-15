@@ -2,6 +2,18 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.259 Updated Listens Page</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Updated the
+      <router-link to="/listens">Listens Page</router-link>
+      with totals and album art
+    </li>
+    <li>Refactoring</li>
+    <li>Refactoring (1.258.3)</li>
+    <li>Update to work with backend 1.130.0</li>
+  </ul>
   <h2 class="settings-text">1.258 Push Notifications</h2>
   <div class="settings-spacer" />
   <ul>
