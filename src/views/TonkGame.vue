@@ -31,12 +31,21 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted } from "vue"
+import { onMounted, onUnmounted } from "vue"
 import { setStatus } from "@/helpers/status"
+
+let interval: number | undefined
 
 setStatus("TonkGame")
 
+onMounted(() => {
+  interval = setInterval(() => setStatus("TonkGame"), 20_000)
+  window.addEventListener("pagehide", () => setStatus(null))
+})
+
 onUnmounted(() => {
   setStatus(null)
+  clearInterval(interval)
+  window.removeEventListener("pagehide", () => setStatus(null))
 })
 </script>

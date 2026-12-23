@@ -93,15 +93,18 @@ export interface User extends CoreUser {
   publicKey?: string
 }
 
-export interface ProfileUser extends CoreUser {
+interface ExtendedUser extends CoreUser {
   gameStatus: string
   songArtist: string
   songAlbum: string
   artworkBase64: string
   artworkMimeType: string
   playingSince: string
-  createdAt?: string
   tetris: GameScore[]
+}
+
+export interface ProfileUser extends ExtendedUser {
+  createdAt?: string
 }
 
 export interface AdminUser extends ProfileUser {
@@ -109,7 +112,7 @@ export interface AdminUser extends ProfileUser {
   createdAt: string
 }
 
-export interface LoginData extends CoreUser {
+export interface LoginData extends ExtendedUser {
   chatsList: ChatListItem[]
   emailVerified: boolean
   savePrivateKey: boolean
@@ -143,6 +146,15 @@ export interface LoggedOutUser {
   groupNotifications?: undefined
   globalNotifications?: undefined
   otpVerified?: undefined
+  songArtist?: undefined
+  songAlbum?: undefined
+  songTitle?: undefined
+  songPaused?: undefined
+  artworkBase64?: undefined
+  artworkMimeType?: undefined
+  songDurationSeconds?: undefined
+  songPositionSeconds?: undefined
+  songPositionUpdatedAt?: undefined
   createdAt?: undefined
   sessionId?: undefined
   version?: undefined
@@ -152,7 +164,7 @@ export interface LoggedOutUser {
   switcherHistory: SwitcherHistoryItem[]
 }
 
-export interface UserData extends Omit<CoreUser, "id"> {
+export interface UserData extends Omit<ExtendedUser, "id"> {
   id?: number
   email: string
   emailVerified: boolean

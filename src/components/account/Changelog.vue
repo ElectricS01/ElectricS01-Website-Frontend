@@ -2,6 +2,16 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.260 Updated Listens Page</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      You can now view the currently playing song on the
+      <router-link to="/listens">Listens Page</router-link>
+    </li>
+    <li>Refactoring</li>
+    <li>Update to work with backend 1.131.0</li>
+  </ul>
   <h2 class="settings-text">1.259 Updated Listens Page</h2>
   <div class="settings-spacer" />
   <ul>

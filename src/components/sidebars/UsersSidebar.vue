@@ -101,7 +101,7 @@ import UserRow from "../UserRow.vue"
 import ContextMenu from "../core/ContextMenu.vue"
 
 import { Position } from "@/types/position"
-import { User } from "@/types/user"
+import { User, UserStatus } from "@/types/user"
 import { computed, ref } from "vue"
 import { useDataStore } from "@/store"
 import { ChatData } from "@/types/chat"
@@ -170,10 +170,10 @@ const allUsers = computed(() =>
 )
 
 const onlineUsers = computed(() =>
-  allUsers.value.filter((user) => user?.status === "online")
+  allUsers.value.filter((user) => user?.status !== UserStatus.offline)
 )
 const offlineUsers = computed(() =>
-  allUsers.value.filter((user) => user?.status === "offline")
+  allUsers.value.filter((user) => user?.status === UserStatus.offline)
 )
 
 const userSortPress = () => {

@@ -5,10 +5,12 @@ export interface Song {
 
 export interface Listen {
   id: number
-  userId: string
+  userId: number
   title: string
   artist: string
-  album: number
+  album: string
   song: Song | null
   createdAt: string
+
+  currentlyPlaying?: boolean
 }

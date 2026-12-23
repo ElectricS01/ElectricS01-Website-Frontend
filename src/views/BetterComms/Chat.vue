@@ -337,6 +337,7 @@ import sodium from "libsodium-wrappers-sumo"
 import { Chat, ChatData, ChatListItem } from "@/types/chat"
 import { ProfileUser, UserStatus } from "@/types/user"
 import { Message } from "@/types/message"
+import { useSocketMessage } from "@/helpers/sockets"
 
 const regex = /https:\/\/electrics01\.com\/api\/i\/[^\s<>"']+/g
 
@@ -366,26 +367,6 @@ const chatsSidebarContext = ref(false)
 const showEditEmoji = ref(false)
 const emojiPickerVisible = ref(false)
 const showEmojiSelector = ref(false)
-
-if (!localStorage.getItem("token")) {
-  router.push(`/login?redirect=${route.path}`)
-} else {
-  if (store.ws) {
-    store.ws.onmessage = async (event) => {
-      await handleSocketMessage(event)
-    }
-  }
-  watch(
-    () => store.ws,
-    async () => {
-      if (store.ws) {
-        store.ws.onmessage = async (event) => {
-          await handleSocketMessage(event)
-        }
-      }
-    }
-  )
-}
 
 const handleSocketMessage = async (event: MessageEvent) => {
   console.log(event)
@@ -487,6 +468,12 @@ const handleSocketMessage = async (event: MessageEvent) => {
     }
   }
   console.log("Data received from websocket")
+}
+
+if (!localStorage.getItem("token")) {
+  void router.replace({ path: "/login", query: { redirect: route.fullPath } })
+} else {
+  useSocketMessage(() => store.ws, handleSocketMessage)
 }
 
 const focusInput = () => {

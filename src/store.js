@@ -132,6 +132,18 @@ export const useDataStore = defineStore("store", () => {
           setTimeout(openWebSocket, 1000 * retry)
         }
       }
+
+      ws.value.onmessage = (event) => {
+        const socketMessage = JSON.parse(event.data)
+        if (socketMessage.changeUser?.songTitle) {
+          userData.value.songTitle = socketMessage.changeUser.songTitle
+          userData.value.songAlbum = socketMessage.changeUser.songAlbum
+          userData.value.songArtist = socketMessage.changeUser.songArtist
+          userData.value.artworkBase64 = socketMessage.changeUser.artworkBase64
+          userData.value.artworkMimeType =
+            socketMessage.changeUser.artworkMimeType
+        }
+      }
     }
   }
 
