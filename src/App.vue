@@ -274,10 +274,18 @@ if (localStorage.getItem("token")) {
 }
 
 const chatBarOpen = localStorage.getItem("chatBarOpen")
-store.chatBarOpen = chatBarOpen === "true"
+if (chatBarOpen !== null) {
+  store.chatBarOpen = chatBarOpen === "true"
+} else {
+  store.chatBarOpen = window.innerWidth > 768
+}
 
 const sidebarOpen = localStorage.getItem("sidebarOpen")
-store.sidebarOpen = sidebarOpen === "true"
+if (sidebarOpen !== null) {
+  store.sidebarOpen = sidebarOpen === "true"
+} else {
+  store.sidebarOpen = window.innerWidth > 768
+}
 
 const active = (routePattern: string) => route.path.startsWith(routePattern)
 const mobileNav = () => {

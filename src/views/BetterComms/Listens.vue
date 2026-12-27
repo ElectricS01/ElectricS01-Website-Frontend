@@ -10,11 +10,17 @@
     <div class="stats">
       <p>Total: {{ listens.length }}</p>
       <p>Today: {{ listensToday.length }}</p>
-      <p>This Week: {{ listensThisWeek.length }}</p>
+      <p>Last 7 days: {{ listensLast7.length }}</p>
+      <p>Last 28 days: {{ listensLast28.length }}</p>
     </div>
     <p v-if="listens.length === 0">No listens yet</p>
     <div>
-      <div v-for="listen in allListens" :key="listen.id" class="listen">
+      <div
+        v-for="listen in allListens"
+        :key="listen.id"
+        class="listen"
+        :class="{ gradient: listen.service === 'Vinyl' }"
+      >
         <div class="listen-content">
           <img
             v-if="listen.song?.artworkBase64"
@@ -60,8 +66,9 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue"
 import { useDataStore } from "@/store"
 import axios from "axios"
 import { dayjsLong, dayjsSince } from "@/helpers/dates"
-import isToday from "dayjs/plugin/isToday"
 import dayjs from "dayjs"
+import isToday from "dayjs/plugin/isToday"
+import isSameOrAfter from "dayjs/plugin/isSameOrAfter"
 import { Listen } from "@/types/listen"
 import Icons from "@/components/core/Icons.vue"
 import { useRoute, useRouter } from "vue-router"
@@ -69,6 +76,7 @@ import { useSocketMessage } from "@/helpers/sockets"
 import { SocketMessage } from "@/types/sockets"
 import ModalSimple from "@/components/core/ModalSimple.vue"
 
+dayjs.extend(isSameOrAfter)
 dayjs.extend(isToday)
 
 const store = useDataStore()
@@ -127,6 +135,7 @@ const handleListenChange = (
     createdAt: "",
     currentlyPlaying: true,
     id: -1,
+    service: "electrics01",
     song: {
       artworkBase64,
       artworkMimeType
@@ -173,7 +182,6 @@ if (!localStorage.getItem("token")) {
   watch(
     store.userData,
     () => {
-      console.log(store.userData)
       if (store.userData?.id && store.userData?.songTitle) {
         handleListenChange(
           store.userData.id,
@@ -199,9 +207,19 @@ const listensToday = computed(() => {
   })
 })
 
-const listensThisWeek = computed(() => {
+const listensLast7 = computed(() => {
+  const start = dayjs().subtract(6, "day").startOf("day")
+
   return listens.value.filter((listen) => {
-    return dayjs(listen.createdAt).isSame(dayjs().startOf("week"), "day")
+    return dayjs(listen.createdAt).isSameOrAfter(start)
+  })
+})
+
+const listensLast28 = computed(() => {
+  const start = dayjs().subtract(27, "day").startOf("day")
+
+  return listens.value.filter((listen) => {
+    return dayjs(listen.createdAt).isSameOrAfter(start)
   })
 })
 
@@ -218,7 +236,6 @@ axios
       latest.album === currentListen.value.album &&
       latest.artist === currentListen.value.artist
     ) {
-      console.log("Removed")
       listens.value[0].currentlyPlaying = true
       currentListen.value = undefined
       return
@@ -261,6 +278,10 @@ onUnmounted(() => {
   gap: 4px;
   justify-content: space-between;
   align-items: center;
+
+  &.gradient {
+    background: linear-gradient(to right, var(--light), var(--dark));
+  }
 }
 
 .listen-content {
