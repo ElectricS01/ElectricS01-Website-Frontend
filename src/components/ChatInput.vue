@@ -87,7 +87,7 @@
         @click="sendMessage"
       >
         <icons
-          :icon="sendEncrypted ? 'lock' : 'send'"
+          :icon="sendEncrypted ? 'lock-send' : 'send'"
           size="24"
           :colour="inputDisabled ? 'grey' : undefined"
         />

@@ -16,13 +16,16 @@ const switcherPages = [
   "Collider",
   "Mapit",
   "Blog",
-  "Account",
+  ["Account", "account/account"],
   ["Privacy", "account/privacy"],
   ["Security", "account/security"],
+  ["Connections", "account/connections"],
+  ["Notifications", "account/notifications"],
   ["Appearance", "account/appearance"],
   ["Profile", "account/profile"],
   ["About", "account/about"],
   ["Changelog", "account/changelog"],
+  "Listens",
   "Chat"
 ]
 

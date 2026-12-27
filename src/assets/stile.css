@@ -1334,6 +1334,10 @@ input:checked + .slider:before {
   overflow-y: auto;
 
   div {
+    height: 22.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     cursor: pointer;
     font-size: 20px;
     text-align: left;

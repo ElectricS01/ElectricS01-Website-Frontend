@@ -2,7 +2,7 @@
   <modal :is-active="deleteSessionOpen" @close="deleteSessionOpen = false">
     <div class="settings-modal">
       <p class="settings-text">
-        Delete {{ sessionToDelete.name ?? "Session" }}
+        Delete {{ platform(sessionToDelete?.userAgent) }}
       </p>
       <div class="text-small">
         <label for="password">Password</label>
@@ -226,7 +226,7 @@
     <div class="settings-modal">
       <p class="settings-text">
         Delete
-        {{ passkeyToDelete.name ?? "Passkey" }}
+        {{ passkeyToDelete!.name ?? "Passkey" }}
       </p>
       <p class="message-text-medium-gray">This action cannot be undone</p>
       <input
@@ -449,7 +449,7 @@
         Expires: {{ dayjsLong(session.expiresAt) }} -
         {{ dayjsSince(session.expiresAt) }}
       </p>
-      <p class="bottom-text-small">Id: {{ session.id }}</p>
+      <p class="bottom-text-small">ID: {{ session.id }}</p>
       <div class="settings-button-red" @click="showDeleteSession(session)">
         Delete
       </div>
@@ -507,9 +507,9 @@ const qrCodeURL = ref("")
 const qrURI = ref("")
 const totp = ref("")
 const passkeyName = ref("")
-const selectedPasskey = ref()
-const passkeyToDelete = ref()
-const sessionToDelete = ref()
+const selectedPasskey = ref<Passkey>()
+const passkeyToDelete = ref<Passkey>()
+const sessionToDelete = ref<Session>()
 const newPublicKey = ref("")
 const newPrivateKey = ref("")
 
@@ -725,7 +725,7 @@ const showDeleteSession = (session: Session) => {
 
 const deleteSession = async () => {
   try {
-    await axios.delete(`/api/delete-session/${sessionToDelete.value.id}`, {
+    await axios.delete(`/api/delete-session/${sessionToDelete.value?.id}`, {
       data: {
         password: password.value
       }
@@ -733,9 +733,9 @@ const deleteSession = async () => {
     deleteSessionOpen.value = false
     password.value = ""
     sessions.value = sessions.value.filter(
-      (s) => s.id !== sessionToDelete.value.id
+      (s) => s.id !== sessionToDelete.value?.id
     )
-    sessionToDelete.value = null
+    sessionToDelete.value = undefined
   } catch (e) {
     store.handleAxiosError(e)
   }
@@ -818,17 +818,17 @@ const renamePasskey = (passkey: Passkey) => {
 }
 
 const updatePasskeyName = () => {
-  if (!passkeyName.value) return
+  if (passkeyName.value) return
 
   axios
-    .patch(`/api/edit-passkey/${selectedPasskey.value.id}`, {
+    .patch(`/api/edit-passkey/${selectedPasskey.value?.id}`, {
       passkeyName: passkeyName.value
     })
     .then(() => {
       getPasskeys()
       renamePasskeyOpen.value = false
       passkeyName.value = ""
-      selectedPasskey.value = null
+      selectedPasskey.value = undefined
     })
     .catch((e) => {
       store.handleAxiosError(e)
@@ -841,10 +841,8 @@ const deletePasskey = (passkey: Passkey) => {
 }
 
 const confirmDeletePasskey = () => {
-  if (!password.value) return
-
   axios
-    .post(`/api/delete-passkey/${passkeyToDelete.value.id}`, {
+    .post(`/api/delete-passkey/${passkeyToDelete.value?.id}`, {
       password: password.value
     })
     .then(() => {
@@ -852,14 +850,14 @@ const confirmDeletePasskey = () => {
       getPasskeys()
       deletePasskeyOpen.value = false
       confirmDeletePasskeyOpen.value = false
-      passkeyToDelete.value = null
+      passkeyToDelete.value = undefined
     })
     .catch((e) => {
       store.handleAxiosError(e)
     })
 }
 
-const platform = (userAgent: string) => {
+const platform = (userAgent: string | undefined) => {
   if (userAgent) {
     let total = ""
     if (userAgent.toLowerCase().includes("windows")) {

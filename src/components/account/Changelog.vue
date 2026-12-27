@@ -2,6 +2,26 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.261 App Connections</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Added
+      <router-link to="/account/connections">Connections Settings</router-link>
+      for managing App Connections
+    </li>
+    <li v-markdown>
+      To connect to `/api/scrobble` you must use an App Token generated in the
+      Connections Settings
+    </li>
+    <li>
+      Added icons to the
+      <router-link to="/account">Settings</router-link>
+    </li>
+    <li>Update to work with backend 1.132.0</li>
+    <li>Updated dependencies</li>
+    <li>Improvments to the Listens Page (1.260.1)</li>
+  </ul>
   <h2 class="settings-text">1.260 Updated Listens Page</h2>
   <div class="settings-spacer" />
   <ul>
@@ -57,7 +77,9 @@
   <h2 class="settings-text">1.256 Music Tracking Integration</h2>
   <div class="settings-spacer" />
   <ul>
-    <li>Added support for music tracking integration with `/api/scrobble`</li>
+    <li v-markdown>
+      Added support for music tracking integration with `/api/scrobble`
+    </li>
     <li>
       The song you're listening too is now displayed in the users list and on
       your profile
@@ -1290,5 +1312,18 @@
       <router-link to="/account/account">Account Settings</router-link>
     </li>
     <li>Updated dependencies</li>
+  </ul>
+  <h2 class="settings-text">1.133 Feedback form</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Added a Feedback form in
+      <router-link to="/account">Settings</router-link>
+    </li>
+  </ul>
+  <h2 class="settings-text">1.132 Admin Settings</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>Started work on Admin Settings</li>
   </ul>
 </template>

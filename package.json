@@ -13,21 +13,21 @@
   "author": "ElectricS01 <103579308+ElectricS01@users.noreply.github.com>",
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "axios": "^1.22.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "axios": "^1.23.0",
     "dayjs": "^1.11.23",
     "emojilib": "^4.0.3",
     "libsodium-wrappers-sumo": "^0.8.4",
-    "markdown-it": "^14.3.3",
-    "pinia": "^4.1.0",
+    "markdown-it": "^15.2.2",
+    "pinia": "^4.1.1",
     "typescript": "^6.0.3",
     "user-agent-data-types": "^0.4.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0",
-    "vue": "^3.5.47",
-    "vue-router": "^5.7.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7",
     "workbox-precaching": "^7.4.1"
   },
   "devDependencies": {
@@ -36,6 +36,6 @@
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-sort-keys-fix": "^1.1.2",
     "eslint-plugin-vue": "^9.33.0",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.5"
   }
 }
