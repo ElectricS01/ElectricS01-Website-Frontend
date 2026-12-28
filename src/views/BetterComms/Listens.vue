@@ -83,7 +83,14 @@ const handleListenChange = (
   artworkBase64: string,
   artworkMimeType: string
 ) => {
-  if (id !== Number(route.params.userId)) return
+  if (
+    id !== Number(route.params.userId) ||
+    (route.params.userId === undefined && id === store.userData.id)
+  ) {
+    console.log(route.params.userId)
+    return
+  }
+
   const latest = listens.value[0]
 
   if (
