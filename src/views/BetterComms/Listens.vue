@@ -76,12 +76,14 @@ const username = ref<string | undefined>(undefined)
 const allowed = ref<boolean>(true)
 
 const handleListenChange = (
+  id: number,
   songAlbum: string,
   songArtist: string,
   songTitle: string,
   artworkBase64: string,
   artworkMimeType: string
 ) => {
+  if (id !== Number(route.params.userId)) return
   const latest = listens.value[0]
 
   if (
@@ -151,6 +153,7 @@ const handleSocketMessage = async (event: MessageEvent) => {
     })
   } else if (socketMessage.changeUser?.songTitle) {
     handleListenChange(
+      socketMessage.changeUser.id,
       socketMessage.changeUser.songAlbum,
       socketMessage.changeUser.songArtist,
       socketMessage.changeUser.songTitle,
@@ -169,6 +172,7 @@ if (!localStorage.getItem("token")) {
     () => {
       if (store.userData?.id && store.userData?.songTitle) {
         handleListenChange(
+          store.userData.id,
           store.userData.songAlbum,
           store.userData.songArtist,
           store.userData.songTitle,
