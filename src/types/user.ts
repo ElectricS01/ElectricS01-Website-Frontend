@@ -1,4 +1,5 @@
 import { ChatListItem } from "./chat"
+import { Listen } from "./listen"
 import { Notification } from "./notification"
 
 export enum Dms {
@@ -11,6 +12,7 @@ export type ToggleableProperty =
   | "directMessages"
   | "friendRequests"
   | "showCreated"
+  | "showListens"
   | "saveSwitcher"
   | "savePrivateKey"
   | "dmNotifications"
@@ -104,6 +106,8 @@ interface ExtendedUser extends CoreUser {
 }
 
 export interface ProfileUser extends ExtendedUser {
+  listens: Listen[] | undefined
+  showListens: boolean
   createdAt?: string
 }
 
@@ -136,6 +140,7 @@ export interface LoggedOutUser {
   directMessages?: undefined
   friendRequests?: undefined
   showCreated?: undefined
+  showListens?: undefined
   saveSwitcher?: undefined
   encryption?: undefined
   savePrivateKey?: undefined
@@ -176,6 +181,7 @@ export interface UserData extends Omit<ExtendedUser, "id"> {
   privateKey: CryptoKey
   friendRequests: boolean
   showCreated: boolean
+  showListens: boolean
   saveSwitcher: boolean
   dmNotifications: boolean
   groupNotifications: boolean

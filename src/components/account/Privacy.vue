@@ -22,10 +22,16 @@
     @switch="toggleProp('friendRequests')"
   />
   <div class="settings-spacer" />
-  Show the date of your accounts creation on your profile
+  Show your account creation date on your profile
   <toggle
     :value="store.userData.showCreated"
     @switch="toggleProp('showCreated')"
+  />
+  <div class="settings-spacer" />
+  Show your listens on your profile
+  <toggle
+    :value="store.userData.showListens"
+    @switch="toggleProp('showListens')"
   />
   <div class="settings-spacer" />
   Save Quick Switcher history online

@@ -2,6 +2,22 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.262 Public Listens</h2>
+  <div class="settings-spacer" />
+  <ul>
+    <li>
+      Your 5 most recent Listens are now publicly visible on your profile page
+    </li>
+    <li>
+      All Listens can now be publicly viewed by anyone with the button on your
+      profile page
+    </li>
+    <li>
+      You can disable Public Listens in the
+      <router-link to="/account/privacy">Privacy Settings</router-link>
+    </li>
+    <li>Update to work with backend 1.133.0</li>
+  </ul>
   <h2 class="settings-text">1.261 App Connections</h2>
   <div class="settings-spacer" />
   <ul>

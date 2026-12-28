@@ -133,7 +133,7 @@ const routes = [
   {
     component: () => import("./views/BetterComms/Listens.vue"),
     name: "listens",
-    path: "/listens",
+    path: "/listens/:userId?",
     meta: {
       title: "Listens"
     }

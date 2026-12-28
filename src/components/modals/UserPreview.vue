@@ -43,86 +43,77 @@
             />
           </div>
           <div class="profile-buttons">
-            <button
-              v-if="
-                showUser.id !== store.userData.id &&
-                (showUser.directMessages === 'everyone' ||
+            <template v-if="showUser.id !== store.userData.id">
+              <button
+                v-if="
+                  showUser.directMessages === 'everyone' ||
                   (showUser.directMessages === 'friends' &&
-                    showUser.friend?.status === 'accepted'))
-              "
-              class="profile-button-message"
-              @click="sendUserDm(showUser.id)"
-            >
-              <icons
-                style="padding-right: 4px"
-                colour="var(--blue)"
-                size="16"
-                icon="message"
-              />
-              Send Message
-            </button>
-            <button
-              v-if="
-                showUser.friendRequests &&
-                showUser.id !== store.userData.id &&
-                !showUser.friend?.status
-              "
-              class="profile-button-add"
-              @click="addFriend(showUser.id, false)"
-            >
-              <icons
-                style="padding-right: 4px"
-                colour="var(--green)"
-                size="16"
-                icon="add-user"
-              />
-              Add Friend
-            </button>
-            <button
-              v-else-if="
-                showUser.id !== store.userData.id &&
-                showUser.friend?.status === 'accepted'
-              "
-              class="profile-button-remove"
-              @click="addFriend(showUser.id, false)"
-            >
-              <icons
-                style="padding-right: 4px"
-                colour="var(--red)"
-                size="16"
-                icon="remove-user"
-              />
-              Remove Friend
-            </button>
-            <button
-              v-else-if="showUser.friend?.status === 'pending'"
-              class="profile-button-pending"
-              @click="addFriend(showUser.id, false)"
-            >
-              <icons
-                style="padding-right: 4px"
-                colour="var(--lightest)"
-                size="16"
-                icon="remove-user"
-              />
-              Pending
-            </button>
-            <button
-              v-else-if="
-                showUser.id !== store.userData.id &&
-                showUser.friend?.status === 'incoming'
-              "
-              class="profile-button-add"
-              @click="addFriend(showUser.id, false)"
-            >
-              <icons
-                style="padding-right: 4px"
-                colour="var(--green)"
-                size="16"
-                icon="add-user"
-              />
-              Accept Friend
-            </button>
+                    showUser.friend?.status === 'accepted')
+                "
+                class="profile-button-message"
+                @click="sendUserDm(showUser.id)"
+              >
+                <icons
+                  style="padding-right: 4px"
+                  colour="var(--blue)"
+                  size="16"
+                  icon="message"
+                />
+                Send Message
+              </button>
+              <button
+                v-if="showUser.friendRequests && !showUser.friend?.status"
+                class="profile-button-add"
+                @click="addFriend(showUser.id, false)"
+              >
+                <icons
+                  style="padding-right: 4px"
+                  colour="var(--green)"
+                  size="16"
+                  icon="add-user"
+                />
+                Add Friend
+              </button>
+              <button
+                v-else-if="showUser.friend?.status === 'accepted'"
+                class="profile-button-remove"
+                @click="addFriend(showUser.id, false)"
+              >
+                <icons
+                  style="padding-right: 4px"
+                  colour="var(--red)"
+                  size="16"
+                  icon="remove-user"
+                />
+                Remove Friend
+              </button>
+              <button
+                v-else-if="showUser.friend?.status === 'pending'"
+                class="profile-button-pending"
+                @click="addFriend(showUser.id, false)"
+              >
+                <icons
+                  style="padding-right: 4px"
+                  colour="var(--lightest)"
+                  size="16"
+                  icon="remove-user"
+                />
+                Pending
+              </button>
+              <button
+                v-else-if="showUser.friend?.status === 'incoming'"
+                class="profile-button-add"
+                @click="addFriend(showUser.id, false)"
+              >
+                <icons
+                  style="padding-right: 4px"
+                  colour="var(--green)"
+                  size="16"
+                  icon="add-user"
+                />
+                Accept Friend
+              </button>
+            </template>
           </div>
         </div>
         <div class="profile-info scroll-bar">
@@ -221,6 +212,33 @@
               {{ showUser.description || `Hi, I'm ${showUser.username}!` }}
             </p>
           </div>
+          <div v-if="showUser.listens?.length">
+            <div class="profile-spacer">
+              <p>Recent Listens</p>
+              <div />
+            </div>
+            <div
+              v-for="(listen, index) in showUser.listens"
+              :key="index"
+              class="listen"
+              :class="{ gradient: listen.service === 'Vinyl' }"
+            >
+              <div class="listen-content">
+                <album-art :listen="listen" />
+                <div class="listen-text">
+                  <div class="ellipse" :title="listen.title">
+                    {{ listen.artist }} - {{ listen.title }}
+                  </div>
+                  <p class="message-text-medium-gray">
+                    {{ listen.album }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <router-link :to="`/listens/${showUser.id}`" class="profile-button">
+              View all
+            </router-link>
+          </div>
           <div v-if="showUser.tetris?.length">
             <div class="profile-spacer">
               <p>Tetris Scores</p>
@@ -256,6 +274,7 @@ import { sendDm } from "@/helpers/chatUsers"
 import { dayjsDate } from "@/helpers/dates"
 import { ProfileUser } from "@/types/user"
 import { ChatData } from "@/types/chat"
+import AlbumArt from "../core/AlbumArt.vue"
 
 dayjs.extend(duration)
 

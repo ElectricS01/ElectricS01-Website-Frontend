@@ -40,56 +40,45 @@
       @close="contextMenuVisible = false"
     >
       <div @click="openUser(contextMenuItemUser.id)">Profile</div>
-      <div
-        v-if="contextMenuItemUser.id !== store.userData.id"
-        @click="contextMenuSendDm(contextMenuItemUser.id)"
-      >
-        Message {{ contextMenuItemUser.username }}
-      </div>
-      <div
-        v-if="
-          contextMenuItemUser.id !== store.userData.id &&
-          contextMenuItemUser.friendRequests &&
-          !contextMenuItemUser.friend?.status
-        "
-        @click="addFriend(contextMenuItemUser.id, true)"
-      >
-        Friend {{ contextMenuItemUser.username }}
-      </div>
-      <div
-        v-else-if="
-          contextMenuItemUser.id !== store.userData.id &&
-          contextMenuItemUser.friend?.status === 'accepted'
-        "
-        @click="addFriend(contextMenuItemUser.id, true)"
-      >
-        Unfriend {{ contextMenuItemUser.username }}
-      </div>
-      <div
-        v-else-if="
-          contextMenuItemUser.id !== store.userData.id &&
-          contextMenuItemUser.friend?.status === 'pending'
-        "
-        @click="addFriend(contextMenuItemUser.id, true)"
-      >
-        Cancel {{ contextMenuItemUser.username }}
-      </div>
-      <div
-        v-else-if="
-          contextMenuItemUser.id !== store.userData.id &&
-          contextMenuItemUser.friend?.status === 'incoming'
-        "
-        @click="addFriend(contextMenuItemUser.id, true)"
-      >
-        Accept {{ contextMenuItemUser.username }}
-      </div>
-      <div
-        v-if="canRemove && contextMenuItemUser.id !== store.userData.id"
-        class="button-red"
-        @click="emit('removeUser', contextMenuItemUser.id)"
-      >
-        Remove {{ contextMenuItemUser.username }}
-      </div>
+      <template v-if="contextMenuItemUser.id !== store.userData.id">
+        <div @click="contextMenuSendDm(contextMenuItemUser.id)">
+          Message {{ contextMenuItemUser.username }}
+        </div>
+        <div
+          v-if="
+            contextMenuItemUser.friendRequests &&
+            !contextMenuItemUser.friend?.status
+          "
+          @click="addFriend(contextMenuItemUser.id, true)"
+        >
+          Friend {{ contextMenuItemUser.username }}
+        </div>
+        <div
+          v-else-if="contextMenuItemUser.friend?.status === 'accepted'"
+          @click="addFriend(contextMenuItemUser.id, true)"
+        >
+          Unfriend {{ contextMenuItemUser.username }}
+        </div>
+        <div
+          v-else-if="contextMenuItemUser.friend?.status === 'pending'"
+          @click="addFriend(contextMenuItemUser.id, true)"
+        >
+          Cancel {{ contextMenuItemUser.username }}
+        </div>
+        <div
+          v-else-if="contextMenuItemUser.friend?.status === 'incoming'"
+          @click="addFriend(contextMenuItemUser.id, true)"
+        >
+          Accept {{ contextMenuItemUser.username }}
+        </div>
+        <div
+          v-if="canRemove"
+          class="button-red"
+          @click="emit('removeUser', contextMenuItemUser.id)"
+        >
+          Remove {{ contextMenuItemUser.username }}
+        </div>
+      </template>
       <div @click="copyText(contextMenuItemUserId)">Copy User ID</div>
     </context-menu>
   </div>

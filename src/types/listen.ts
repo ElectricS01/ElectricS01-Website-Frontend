@@ -5,7 +5,6 @@ export interface Song {
 
 export interface Listen {
   id: number
-  userId: number
   title: string
   artist: string
   album: string

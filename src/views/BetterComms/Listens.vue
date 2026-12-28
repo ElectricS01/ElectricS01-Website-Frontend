@@ -6,58 +6,44 @@
     <img :src="selected" class="message-embed" alt="Embedded image" />
   </modal-simple>
   <div class="container">
-    <h1>Listens</h1>
-    <div class="stats">
-      <p>Total: {{ listens.length }}</p>
-      <p>Today: {{ listensToday.length }}</p>
-      <p>Last 7 days: {{ listensLast7.length }}</p>
-      <p>Last 28 days: {{ listensLast28.length }}</p>
-    </div>
-    <p v-if="listens.length === 0">No listens yet</p>
-    <div>
-      <div
-        v-for="listen in allListens"
-        :key="listen.id"
-        class="listen"
-        :class="{ gradient: listen.service === 'Vinyl' }"
-      >
-        <div class="listen-content">
-          <img
-            v-if="listen.song?.artworkBase64"
-            class="listen-art"
-            width="48"
-            height="48"
-            :src="`data:${listen.song.artworkMimeType || 'image/jpeg'};base64,${listen.song.artworkBase64}`"
-            :alt="`${listen.artist} — ${listen.title} album art`"
-            @click="
-              selected = `data:${listen.song.artworkMimeType || 'image/jpeg'};base64,${listen.song.artworkBase64}`
-            "
-          />
-          <icons
-            v-else
-            class="listen-art"
-            size="48"
-            icon="music"
-            style="background-color: var(--light)"
-          />
-          <div class="listen-text">
-            <div class="ellipse" :title="listen.title">
-              {{ listen.artist }} - {{ listen.title }}
+    <template v-if="allowed">
+      <h1>{{ username ? `${username}'s ` : "" }}Listens</h1>
+      <div class="stats">
+        <p>Total: {{ listens.length }}</p>
+        <p>Today: {{ listensToday.length }}</p>
+        <p>Last 7 days: {{ listensLast7.length }}</p>
+        <p>Last 28 days: {{ listensLast28.length }}</p>
+      </div>
+      <p v-if="listens.length === 0">No listens yet</p>
+      <div>
+        <div
+          v-for="listen in allListens"
+          :key="listen.id"
+          class="listen"
+          :class="{ gradient: listen.service === 'Vinyl' }"
+        >
+          <div class="listen-content">
+            <album-art :listen="listen" @picture-clicked="selected = $event" />
+            <div class="listen-text">
+              <div class="ellipse" :title="listen.title">
+                {{ listen.artist }} - {{ listen.title }}
+              </div>
+              <p class="message-text-medium-gray">
+                {{ listen.album }}
+              </p>
             </div>
-            <p class="message-text-medium-gray">
-              {{ listen.album }}
-            </p>
+          </div>
+          <div class="listen-meta">
+            <template v-if="listen.currentlyPlaying !== true">
+              <div>{{ dayjsLong(listen.createdAt) }}</div>
+              <div>{{ dayjsSince(listen.createdAt) }}</div>
+            </template>
+            <p v-else style="color: var(--blue)">Listening now</p>
           </div>
         </div>
-        <div class="listen-meta">
-          <template v-if="listen.currentlyPlaying !== true">
-            <div>{{ dayjsLong(listen.createdAt) }}</div>
-            <div>{{ dayjsSince(listen.createdAt) }}</div>
-          </template>
-          <p v-else style="color: var(--blue)">Listening now</p>
-        </div>
       </div>
-    </div>
+    </template>
+    <h2 v-else>You cannot view this user's listens</h2>
   </div>
 </template>
 
@@ -70,11 +56,11 @@ import dayjs from "dayjs"
 import isToday from "dayjs/plugin/isToday"
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter"
 import { Listen } from "@/types/listen"
-import Icons from "@/components/core/Icons.vue"
 import { useRoute, useRouter } from "vue-router"
 import { useSocketMessage } from "@/helpers/sockets"
 import { SocketMessage } from "@/types/sockets"
 import ModalSimple from "@/components/core/ModalSimple.vue"
+import AlbumArt from "@/components/core/AlbumArt.vue"
 
 dayjs.extend(isSameOrAfter)
 dayjs.extend(isToday)
@@ -86,9 +72,10 @@ const route = useRoute()
 const currentListen = ref<Listen | undefined>(undefined)
 const listens = ref<Listen[]>([])
 const selected = ref<string | undefined>(undefined)
+const username = ref<string | undefined>(undefined)
+const allowed = ref<boolean>(true)
 
 const handleListenChange = (
-  id: number,
   songAlbum: string,
   songArtist: string,
   songTitle: string,
@@ -140,8 +127,7 @@ const handleListenChange = (
       artworkBase64,
       artworkMimeType
     },
-    title: songTitle,
-    userId: id
+    title: songTitle
   }
 }
 
@@ -165,7 +151,6 @@ const handleSocketMessage = async (event: MessageEvent) => {
     })
   } else if (socketMessage.changeUser?.songTitle) {
     handleListenChange(
-      socketMessage.changeUser.id,
       socketMessage.changeUser.songAlbum,
       socketMessage.changeUser.songArtist,
       socketMessage.changeUser.songTitle,
@@ -184,7 +169,6 @@ if (!localStorage.getItem("token")) {
     () => {
       if (store.userData?.id && store.userData?.songTitle) {
         handleListenChange(
-          store.userData.id,
           store.userData.songAlbum,
           store.userData.songArtist,
           store.userData.songTitle,
@@ -223,10 +207,13 @@ const listensLast28 = computed(() => {
   })
 })
 
+const url = route.params.userId ? `/${route.params.userId}` : ""
+
 axios
-  .get<Listen[]>("/api/listens")
+  .get(`/api/listens${url}`)
   .then((res) => {
-    listens.value = res.data
+    if (route.params.userId) username.value = res.data.username
+    listens.value = res.data.listens ?? res.data
 
     const latest = listens.value[0]
 
@@ -242,6 +229,10 @@ axios
     }
   })
   .catch((e) => {
+    if (e?.response?.status === 403 || e?.response?.status === 404) {
+      allowed.value = false
+      return
+    }
     store.handleAxiosError(e)
   })
 
@@ -260,7 +251,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style>
+<style scoped>
 .stats {
   display: flex;
   width: 100%;
@@ -269,34 +260,9 @@ onUnmounted(() => {
 }
 
 .listen {
-  background-color: var(--grey);
   height: 48px;
   padding: 8px;
   margin: 16px;
-  text-align: left;
-  display: flex;
-  gap: 4px;
-  justify-content: space-between;
-  align-items: center;
-
-  &.gradient {
-    background: linear-gradient(to right, var(--light), var(--dark));
-  }
-}
-
-.listen-content {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-width: 0;
-}
-
-.listen-art {
-  flex-shrink: 0;
-}
-
-.listen-text {
-  min-width: 0;
 }
 
 .listen-meta {
