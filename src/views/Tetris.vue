@@ -20,7 +20,7 @@
         "
         src="/tetrisGame.html"
       />
-      <h3>Tetris By ElectricS01 1.1</h3>
+      <h3>Tetris By ElectricS01 1.2</h3>
       {{
         store.userData.id
           ? "You are logged in"

@@ -2,6 +2,11 @@
   <h2 class="settings-text">Changelog</h2>
   <div>BetterComms changelog</div>
   <div class="settings-spacer" />
+  <h2 class="settings-text">1.263 Tetris Update</h2>
+   <div class="settings-spacer" />
+   <ul>
+     <li>Updated Tetris to 1.2</li>
+   </ul>
   <h2 class="settings-text">1.262 Public Listens</h2>
   <div class="settings-spacer" />
   <ul>
