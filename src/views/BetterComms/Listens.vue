@@ -83,9 +83,11 @@ const handleListenChange = (
   artworkBase64: string,
   artworkMimeType: string
 ) => {
-  if (id !== (Number(route.params.userId) ?? store.userData.id)) {
+  if (id !== Number(route.params.userId ?? store.userData.id)) {
     return
   }
+
+  console.log("Start")
 
   const latest = listens.value[0]
 
@@ -99,6 +101,8 @@ const handleListenChange = (
     listens.value[0].currentlyPlaying = true
     return
   }
+
+  console.log("Middle")
 
   if (
     currentListen.value &&
@@ -117,8 +121,12 @@ const handleListenChange = (
       }
     }
 
+    console.log("Return")
+
     return
   }
+
+  console.log("End")
 
   if (listens.value.length) listens.value[0].currentlyPlaying = false
   currentListen.value = {
@@ -134,6 +142,7 @@ const handleListenChange = (
     },
     title: songTitle
   }
+  console.log("Success")
 }
 
 const handleSocketMessage = async (event: MessageEvent) => {
@@ -170,10 +179,18 @@ if (!localStorage.getItem("token")) {
   void router.replace({ path: "/login", query: { redirect: route.fullPath } })
 } else {
   useSocketMessage(() => store.ws, handleSocketMessage)
+  console.log("Socket executed")
   watch(
     store.userData,
     () => {
+      console.log("Watcher executed")
       if (store.userData?.id && store.userData?.songTitle) {
+        console.log(
+          "Listen executed",
+          store.userData,
+          store.userData?.id,
+          store.userData?.songTitle
+        )
         handleListenChange(
           store.userData.id,
           store.userData.songAlbum,
